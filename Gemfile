@@ -13,6 +13,8 @@ gem "webrick", "~> 1.8"
 # (Pure-Ruby, no native build. Jekyll 4.4 also lists these, but be explicit.)
 gem "csv"
 gem "base64"
+# Liquid 4 requires bigdecimal without declaring it; it used to arrive via another gem.
+gem "bigdecimal"
 
 group :jekyll_plugins do
   gem "jekyll-seo-tag"
