@@ -15,7 +15,7 @@ Actions** on every push to `master`.
 | Markdown       | kramdown with GFM input                                          |
 | Plugins        | `jekyll-seo-tag`, `jekyll-sitemap`                               |
 | Styling        | Tailwind CSS, built with the `tailwindcss` CLI via npm           |
-| Homepage motion| Vanilla JS (`assets/js/landing.js`)                             |
+| Homepage motion| Vanilla JS (`assets/js/opening.js`)                             |
 | Hosting        | GitHub Pages (GitHub Actions deployment)                         |
 
 > **Why standalone Jekyll, not the `github-pages` gem?** The site deploys with
@@ -65,7 +65,7 @@ unstyled.
 ├── _includes/                      # partials: header, brandbar, footer, chapter-card, …
 ├── assets/
 │   ├── css/src/main.css            # Tailwind source → built to assets/css/dist/main.css
-│   ├── js/landing.js               # landing scroll engine (bottle / hedcut animation)
+│   ├── js/opening.js               # landing scroll engine (bottle → portrait, WebGL2)
 │   └── img/                        # images
 ├── index.html                      # landing entry (layout: landing, permalink: /)
 ├── home.html                       # home hub entry (layout: home, permalink: /home.html)
