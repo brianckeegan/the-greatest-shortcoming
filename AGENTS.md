@@ -43,7 +43,7 @@ the interactive pieces are hand-written vanilla JS.
 | Permalinks | `pretty` | pages override with explicit `permalink:` in front matter |
 | Plugins | `jekyll-seo-tag`, `jekyll-sitemap`, `jekyll-redirect-from` | |
 | CSS | **Tailwind CSS 3.4** via the Tailwind **Node CLI** + `@tailwindcss/typography` | source → dist; custom unlayered CSS at the bottom of the source file |
-| JS | **vanilla** (no framework, no bundler) | `assets/js/landing.js` + small inline scripts |
+| JS | **vanilla** (no framework, no bundler) | `assets/js/opening.js` (landing), `titlecard-growth.js` (hub) + small inline scripts |
 | Hosting | **GitHub Pages** via Actions | `.github/workflows/github-pages.yml` |
 
 ## Build & local dev
@@ -64,7 +64,7 @@ PRs build-only to catch breakage).
 
 **Local validation when Jekyll won't run** (do these before pushing):
 - `npm run build:css` — must compile without error.
-- `node --check assets/js/landing.js` — JS syntax.
+- `node --check assets/js/opening.js` — JS syntax.
 - `python3 bin/lint-site.py` — offline gate: parses `_config.yml` + every
   `_data/*.yml`, checks chapter/landing front matter, that every `cards.yml` slug
   resolves to a chapter file, and that no deprecated id/slug/alias survives.
@@ -87,11 +87,13 @@ PRs build-only to catch breakage).
 
 **The landing → home split** is the core of the front-end design:
 
-- **Landing** (`_layouts/landing.html`): a scroll-driven story in "acts" — ACT 1
-  the bottle/exponential thought experiment (a `<canvas>` particle simulation),
-  ACT 2 the Bartlett portrait + epigraph (particles morph into a stipple hedcut),
-  ACT 3 the story bridge — ending in an **"Enter the book →"** link to `/home.html`.
-  Driven by `assets/js/landing.js`.
+- **Landing** (`_layouts/landing.html`): one pinned, scroll-driven WebGL2 scene on a
+  dark ground, driven by `assets/js/opening.js`. A bacterium doubles until the bottle
+  is full at noon, then the bottle doubles 15 times into 32,768 bottles that form the
+  Bartlett portrait + epigraph; then three story lines and an **"Enter the book →"**
+  link to `/home.html`. **Words live in the layout** (`.op-line`, in order); **timing
+  lives in `BEATS`** at the top of `opening.js` (one `say` per caption). Portrait
+  points come from `npm run stipple:portrait`. `<body class="landing opening-page">`.
 - **Home hub** (`_layouts/home.html`): opens on the dark **title card** — whose
   background is a slow canvas animation of scatter points exploding along an
   exponential growth curve (an evocative take on the ch.3 "Fig. 3" chart),
@@ -100,8 +102,8 @@ PRs build-only to catch breakage).
   from `_config.yml` `coda`). A small inline script handles `.reveal` fade-ins,
   the title reveal, and the progress bar.
 
-`landing.js` is written to **guard missing elements** (the title card / concepts /
-chapters live only on the hub), so it no-ops cleanly on the landing page.
+`assets/js/landing.js` is the **retired** engine for the previous landing page. No page
+loads it, but keep it: the reconciliation harness reads its `CHAPTERS[]`.
 
 ## Layouts & includes
 
@@ -214,6 +216,6 @@ construct phrases + machine ids, preserves look-alike terms like the *movement*
 - **Generated data**: `_data/cards.yml` is written by the harness; reconcile via
   `metadata/draft-metadata.json`, not by hand.
 - **Vanilla JS only** — no build step for JS; keep it framework-free and guarded
-  against missing DOM nodes (pages share `landing.js`-style scripts).
+  against missing DOM nodes (each page script exits early if its root element is absent).
 - **No live local preview** of the rendered site (Jekyll won't build here); rely on
   the offline checks above + the CI build on your PR.
